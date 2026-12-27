@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --bg-canvas: #050706;
+    --bg-glow: #101a10;
+    --card-from: #0e1410;
+    --card-to: #151f16;
+    --card-border: rgba(255, 255, 255, 0.09);
+    --accent: #b7ff00;
+    --accent-ink: #101800;
+    --text-primary: #f4f7f2;
+    --text-secondary: #a4aea5;
+  }
+
+  html,
+  body {
+    font-family: 'Manrope', 'Gilroy', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.repsync-canvas {
+  background: radial-gradient(circle at 50% -8%, #101a10 0%, #050706 58%);
+}
+
+.repsync-card {
+  background: linear-gradient(155deg, #0e1410 0%, #151f16 100%);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 220ms ease,
+    box-shadow 240ms ease,
+    opacity 180ms ease;
+  will-change: transform, opacity;
+}
+
+@media (hover: hover) {
+  .repsync-card-interactive:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+}
+
+.repsync-card-interactive:active {
+  transform: scale(0.98);
+}
+
+.repsync-card-glow {
+  border-color: rgba(183, 255, 0, 0.28);
+  box-shadow:
+    0 0 0 1px rgba(183, 255, 0, 0.1),
+    0 14px 36px -14px rgba(183, 255, 0, 0.22);
+}
+
+@media (hover: hover) {
+  .repsync-card-glow.repsync-card-interactive:hover {
+    border-color: rgba(183, 255, 0, 0.38);
+    box-shadow:
+      0 0 0 1px rgba(183, 255, 0, 0.16),
+      0 18px 40px -12px rgba(183, 255, 0, 0.28);
+  }
+}
+
+.repsync-card-glow:focus-within {
+  border-color: rgba(183, 255, 0, 0.42);
+  box-shadow:
+    0 0 0 1px rgba(183, 255, 0, 0.18),
+    0 16px 38px -12px rgba(183, 255, 0, 0.26);
+}
+
+/* Staggered card entrance (GPU-composited transform + opacity only) */
+@keyframes repsyncCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.repsync-stagger {
+  animation: repsyncCardEnter 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Smooth crossfade for routine swap / state transition */
+@keyframes repsyncCrossfade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.repsync-crossfade {
+  animation: repsyncCrossfade 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Entry screen lime radial pulse + brand lockup */
+@keyframes repsyncRadialPulse {
+  0% {
+    opacity: 0.28;
+    transform: scale(0.86);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.36;
+    transform: scale(0.94);
+  }
+}
+
+.repsync-entry-pulse {
+  animation: repsyncRadialPulse 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes repsyncLockupReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.repsync-lockup-reveal {
+  animation: repsyncLockupReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Pill action pop + lime ripple ring */
+@keyframes repsyncPillPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.repsync-pill-pop {
+  animation: repsyncPillPop 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes repsyncRippleOut {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.26);
+  }
+}
+
+.repsync-pill-ripple {
+  animation: repsyncRippleOut 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.repsync-btn-primary {
+  background-color: #b7ff00;
+  color: #101800;
+  font-weight: 700;
+  border-radius: 14px;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
+}
+
+.repsync-btn-primary:hover {
+  opacity: 0.94;
+}
+
+.repsync-btn-primary:active {
+  transform: scale(0.98);
+}
+
+.repsync-btn-secondary {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #f4f7f2;
+  font-weight: 600;
+  border-radius: 14px;
+  transition:
+    background-color 160ms ease,
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.repsync-btn-secondary:hover {
+  background-color: rgba(255, 255, 255, 0.11);
+}
+
+.repsync-btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.repsync-pill-action {
+  background-color: #b7ff00;
+  color: #101800;
+  font-weight: 700;
+  border-radius: 9999px;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease;
+}
+
+.repsync-pill-action:active {
+  transform: scale(0.96);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
