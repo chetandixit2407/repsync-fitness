@@ -96,31 +96,57 @@ export function AILabDrawer({
             <span>Latest Adaptation Trace</span>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 pt-1 text-center">
-            <div className="p-2 rounded-xl bg-black/30 border border-white/[0.07]">
-              <p className="text-[10px] text-[#A4AEA5]">Engine</p>
-              <p className="text-xs font-bold text-[#F4F7F2] mt-0.5 truncate">
-                {aiTrace.source === 'gemini-live' ? 'Gemini' : 'Heuristic'}
+          {aiMode === 'live' && aiTrace.source !== 'gemini-live' ? (
+            <div className="p-3 rounded-xl bg-black/35 border border-amber-400/25 space-y-2">
+              <p className="text-xs font-semibold text-[#F4F7F2]">
+                {serverKeyConfigured
+                  ? 'No live Gemini request executed yet'
+                  : 'Live Gemini API not configured in this demo — no live request executed.'}
               </p>
-            </div>
-            <div className="p-2 rounded-xl bg-black/30 border border-white/[0.07]">
-              <p className="text-[10px] text-[#A4AEA5]">Confidence</p>
-              <p className="text-xs font-bold text-[#B7FF00] tabular-nums mt-0.5">
-                {Math.round(aiTrace.confidence * 100)}%
+              <p className="text-[11px] text-[#A4AEA5] leading-relaxed">
+                {serverKeyConfigured
+                  ? 'Run a 60s Setup or Check-In while Live Gemini API is active to inspect live confidence, latency, and prompt context.'
+                  : 'Switch back to Offline Heuristic to run the deterministic engine.'}
               </p>
+              {!serverKeyConfigured && (
+                <button
+                  type="button"
+                  onClick={() => onChangeMode('offline')}
+                  className="repsync-pill-action min-h-[34px] px-3 text-xs"
+                >
+                  Switch to Offline Heuristic
+                </button>
+              )}
             </div>
-            <div className="p-2 rounded-xl bg-black/30 border border-white/[0.07]">
-              <p className="text-[10px] text-[#A4AEA5]">Latency</p>
-              <p className="text-xs font-bold text-[#F4F7F2] tabular-nums mt-0.5">
-                {aiTrace.latencyMs}ms
-              </p>
-            </div>
-          </div>
+          ) : (
+            <>
+              <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+                <div className="p-2 rounded-xl bg-black/30 border border-white/[0.07]">
+                  <p className="text-[10px] text-[#A4AEA5]">Engine</p>
+                  <p className="text-xs font-bold text-[#F4F7F2] mt-0.5 truncate">
+                    {aiTrace.source === 'gemini-live' ? 'Gemini' : 'Heuristic'}
+                  </p>
+                </div>
+                <div className="p-2 rounded-xl bg-black/30 border border-white/[0.07]">
+                  <p className="text-[10px] text-[#A4AEA5]">Confidence</p>
+                  <p className="text-xs font-bold text-[#B7FF00] tabular-nums mt-0.5">
+                    {Math.round(aiTrace.confidence * 100)}%
+                  </p>
+                </div>
+                <div className="p-2 rounded-xl bg-black/30 border border-white/[0.07]">
+                  <p className="text-[10px] text-[#A4AEA5]">Latency</p>
+                  <p className="text-xs font-bold text-[#F4F7F2] tabular-nums mt-0.5">
+                    {aiTrace.latencyMs}ms
+                  </p>
+                </div>
+              </div>
 
-          <div className="pt-1 space-y-1.5">
-            <p className="text-[11px] font-semibold text-[#F4F7F2]">{aiTrace.lastAction}</p>
-            <p className="text-[11px] text-[#A4AEA5] leading-relaxed">{aiTrace.adaptationLogic}</p>
-          </div>
+              <div className="pt-1 space-y-1.5">
+                <p className="text-[11px] font-semibold text-[#F4F7F2]">{aiTrace.lastAction}</p>
+                <p className="text-[11px] text-[#A4AEA5] leading-relaxed">{aiTrace.adaptationLogic}</p>
+              </div>
+            </>
+          )}
         </div>
 
         {/* Prompt / Rule Inspector */}
@@ -130,7 +156,9 @@ export function AILabDrawer({
             <span>Prompt &amp; Input Context</span>
           </div>
           <p className="text-[11px] font-mono text-[#A4AEA5] bg-black/45 border border-white/[0.08] rounded-xl p-3 leading-relaxed break-words">
-            {aiTrace.promptSummary}
+            {aiMode === 'live' && aiTrace.source !== 'gemini-live'
+              ? 'No live Gemini prompt executed yet.'
+              : aiTrace.promptSummary}
           </p>
         </div>
 

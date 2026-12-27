@@ -259,7 +259,7 @@ export function CheckInView({
                     </div>
                   )}
                 </div>
-                <p className="p-1.5 text-[11px] font-semibold text-[#F4F7F2] truncate bg-[#0B100C]">
+                <p className="p-2 text-[11px] leading-tight font-semibold text-[#F4F7F2] bg-[#0B100C] min-h-[38px] flex items-center">
                   {meal.title}
                 </p>
               </button>
@@ -396,7 +396,7 @@ export function CheckInView({
           <article key={entry.id} className="repsync-card repsync-card-interactive p-4 space-y-2.5">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
-                <p className="text-sm font-bold text-[#F4F7F2] truncate">{entry.title}</p>
+                <p className="text-sm font-bold text-[#F4F7F2] leading-snug">{entry.title}</p>
                 <p className="text-[11px] text-[#A4AEA5]">
                   {entry.timestamp} · {entry.effortTag} · {Math.round(entry.confidence * 100)}% confidence
                 </p>

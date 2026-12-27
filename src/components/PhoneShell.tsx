@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { CalendarCheck2, RotateCcw, SlidersHorizontal, Users, Utensils } from 'lucide-react';
 import type { ActiveTab } from '../types';
 
@@ -8,6 +8,7 @@ interface PhoneShellProps {
   onOpenAILab: () => void;
   onResetDemo: () => void;
   aiMode: 'offline' | 'live';
+  hasActiveOverlay?: boolean;
   toastMessage: string | null;
   children: React.ReactNode;
   overlay?: React.ReactNode;
@@ -19,10 +20,18 @@ export function PhoneShell({
   onOpenAILab,
   onResetDemo,
   aiMode,
+  hasActiveOverlay = false,
   toastMessage,
   children,
   overlay,
 }: PhoneShellProps) {
+  const mainRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (mainRef.current) {
+      mainRef.current.scrollTop = 0;
+    }
+  }, [activeTab, hasActiveOverlay]);
   return (
     <div className="min-h-dvh w-full bg-[#050706] flex items-center justify-center sm:p-4 md:p-6 overflow-x-hidden">
       {/* Desktop/Laptop 9:16 Phone Bezel; full-bleed on small mobile screens */}
@@ -86,7 +95,7 @@ export function PhoneShell({
           )}
 
           {/* Main Scrollable Viewport */}
-          <main className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-24">
+          <main ref={mainRef} className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-32">
             {children}
           </main>
 

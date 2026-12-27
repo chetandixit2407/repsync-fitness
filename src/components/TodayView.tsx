@@ -44,12 +44,12 @@ export function TodayView({
 
         {/* Unboxed Preference Metadata + 60s Setup Action */}
         <div className="flex items-center justify-between gap-2 mt-3">
-          <div className="flex items-center gap-1.5 text-xs text-[#A4AEA5] truncate">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[#A4AEA5]">
             <span className="tabular-nums">{setup.timeAvailable} min</span>
             <span aria-hidden="true">·</span>
             <span>{setup.place}</span>
             <span aria-hidden="true">·</span>
-            <span className="truncate">{setup.comfort}</span>
+            <span>{setup.comfort}</span>
           </div>
           <button
             type="button"
@@ -114,14 +114,14 @@ export function TodayView({
           {/* Clean Hairline-Separated Exercise List */}
           <ul className="mt-4 divide-y divide-white/[0.07]">
             {routine.exercises.map((ex, idx) => (
-              <li key={ex.id} className="py-2.5 flex items-center justify-between gap-3">
+              <li key={ex.id} className="py-2.5 flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="text-[13px] font-semibold text-[#F4F7F2] truncate">
+                  <p className="text-[13px] font-semibold text-[#F4F7F2] leading-snug">
                     {idx + 1}. {ex.name}
                   </p>
-                  <p className="text-[11px] text-[#A4AEA5] truncate mt-0.5">{ex.formCue}</p>
+                  <p className="text-[11px] text-[#A4AEA5] leading-relaxed mt-0.5">{ex.formCue}</p>
                 </div>
-                <span className="text-xs font-semibold text-[#F4F7F2] tabular-nums whitespace-nowrap shrink-0">
+                <span className="text-xs font-semibold text-[#F4F7F2] tabular-nums whitespace-nowrap shrink-0 pt-0.5">
                   {ex.targetReps > 1 ? `${ex.targetReps} reps` : `${ex.durationSec}s`}
                 </span>
               </li>

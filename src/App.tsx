@@ -522,12 +522,6 @@ export default function App() {
     setState((prev) => ({
       ...prev,
       aiMode: mode,
-      aiTrace: {
-        ...prev.aiTrace,
-        lastAction: `Switched engine to ${mode === 'live' ? 'Live Gemini API' : 'Offline Heuristic Mode'}`,
-        source: mode === 'live' ? 'gemini-live' : 'offline-heuristic',
-        timestamp: 'Just now',
-      },
     }));
     showToast(mode === 'live' ? 'Live Gemini API mode selected' : 'Offline Heuristic Mode active');
   };
@@ -579,6 +573,7 @@ export default function App() {
       onOpenAILab={() => setShowAILab(true)}
       onResetDemo={handleResetDemo}
       aiMode={state.aiMode}
+      hasActiveOverlay={Boolean(activeOverlay)}
       toastMessage={toastMessage}
       overlay={activeOverlay}
     >

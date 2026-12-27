@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { Check, Pause, Play, Plus, RotateCcw, Sparkles, X } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, Pause, Play, RotateCcw, Sparkles, X } from 'lucide-react';
 import type { MicroRoutine } from '../types';
 
 interface WorkoutRunnerModalProps {
@@ -22,10 +22,14 @@ export function WorkoutRunnerModal({
   const [isRunning, setIsRunning] = useState(true);
   const [stepReps, setStepReps] = useState(0);
   const [totalReps, setTotalReps] = useState(0);
+  const stageRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     setSecondsLeft(currentStep.durationSec);
     setStepReps(0);
+    if (stageRef.current) {
+      stageRef.current.scrollTop = 0;
+    }
   }, [stepIndex, currentStep.durationSec]);
 
   useEffect(() => {
@@ -96,7 +100,7 @@ export function WorkoutRunnerModal({
       </div>
 
       {/* Main Active Exercise Stage */}
-      <div className="flex-1 flex flex-col justify-between py-4 gap-4 overflow-y-auto no-scrollbar">
+      <div ref={stageRef} className="flex-1 flex flex-col justify-between py-4 gap-4 overflow-y-auto no-scrollbar">
         <div className="repsync-card p-5 text-center">
           <h2 id="runner-title" className="text-[22px] font-extrabold text-[#F4F7F2] text-balance">
             {currentStep.name}
@@ -156,9 +160,8 @@ export function WorkoutRunnerModal({
           <button
             type="button"
             onClick={handleTapRep}
-            className="repsync-pill-action min-h-[48px] px-5 text-sm flex items-center gap-1.5"
+            className="repsync-pill-action min-h-[48px] px-5 text-sm flex items-center justify-center"
           >
-            <Plus className="w-4 h-4" aria-hidden="true" />
             <span>+1 Rep</span>
           </button>
         </div>

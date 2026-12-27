@@ -105,13 +105,13 @@ export function EntryTransition({ currentUserName, onEnterApp }: EntryTransition
         />
       </div>
 
-      {/* Top Bar: Always-visible Skip to App */}
+      {/* Top Bar: Subtle secondary Skip to App control */}
       <div className="relative z-10 flex items-center justify-between pt-1">
-        <span className="text-xs font-semibold text-[#A4AEA5]">Zero-login demo</span>
+        <span className="text-xs font-medium text-[#A4AEA5]">Zero-login demo</span>
         <button
           type="button"
           onClick={() => handleProceed(selectedProfile)}
-          className="min-h-[40px] px-3.5 rounded-full bg-white/[0.07] border border-white/[0.14] text-xs font-semibold text-[#F4F7F2] hover:bg-white/[0.12] transition-colors focus-visible:outline-2 focus-visible:outline-[#B7FF00]"
+          className="min-h-[40px] px-2.5 text-xs font-medium text-[#A4AEA5] hover:text-[#F4F7F2] underline underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-[#B7FF00]"
         >
           Skip to App
         </button>
@@ -139,25 +139,25 @@ export function EntryTransition({ currentUserName, onEnterApp }: EntryTransition
         }`}
       >
         <div className="repsync-card repsync-card-glow p-4 space-y-3.5">
-          <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-[#B7FF00]/15 border border-[#B7FF00]/35 flex items-center justify-center shrink-0">
-                <UserCheck className="w-4 h-4 text-[#B7FF00]" aria-hidden="true" />
-              </div>
-              <div className="min-w-0">
-                <p className="text-xs font-bold text-[#F4F7F2] truncate">
-                  Entering as {selectedProfile.name} <span aria-hidden="true">•</span> Guest Demo
-                </p>
-                <p className="text-[11px] text-[#A4AEA5] truncate">{selectedProfile.subtitle}</p>
-              </div>
+          <div className="flex items-start gap-3">
+            <div className="w-9 h-9 rounded-full bg-[#B7FF00]/15 border border-[#B7FF00]/35 flex items-center justify-center shrink-0 mt-0.5">
+              <UserCheck className="w-4 h-4 text-[#B7FF00]" aria-hidden="true" />
             </div>
+            <div className="flex-1 min-w-0">
+              <p className="text-[13px] font-bold text-[#F4F7F2] leading-snug">
+                Entering as {selectedProfile.name} <span aria-hidden="true">•</span> Guest Demo
+              </p>
+              <p className="text-xs text-[#A4AEA5] leading-snug mt-0.5">{selectedProfile.subtitle}</p>
+            </div>
+          </div>
 
+          <div>
             <button
               type="button"
               onClick={() => setShowProfilePicker((v) => !v)}
-              className="min-h-[34px] px-2.5 rounded-full bg-white/[0.06] border border-white/[0.12] text-[11px] font-semibold text-[#F4F7F2] hover:bg-white/[0.11] transition-colors whitespace-nowrap shrink-0"
+              className="text-xs font-medium text-[#A4AEA5] hover:text-[#F4F7F2] underline underline-offset-4 transition-colors"
             >
-              {showProfilePicker ? 'Done' : 'Switch Demo Profile'}
+              {showProfilePicker ? 'Hide demo profiles' : 'Switch Demo Profile'}
             </button>
           </div>
 
