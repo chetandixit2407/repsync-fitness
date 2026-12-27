@@ -100,9 +100,9 @@ export function WorkoutRunnerModal({
       </div>
 
       {/* Main Active Exercise Stage */}
-      <div ref={stageRef} className="flex-1 flex flex-col justify-between py-4 gap-4 overflow-y-auto no-scrollbar">
-        <div className="repsync-card p-5 text-center">
-          <h2 id="runner-title" className="text-[22px] font-extrabold text-[#F4F7F2] text-balance">
+      <div ref={stageRef} className="flex-1 flex flex-col justify-start py-3 gap-3 overflow-y-auto no-scrollbar">
+        <div className="repsync-card p-4 text-center">
+          <h2 id="runner-title" className="text-[20px] font-extrabold text-[#F4F7F2] text-balance">
             {currentStep.name}
           </h2>
           <p className="text-xs text-[#A4AEA5] mt-1 tabular-nums">
@@ -110,8 +110,8 @@ export function WorkoutRunnerModal({
           </p>
 
           {/* Timer Readout */}
-          <div className="my-5">
-            <span className="text-[52px] leading-none font-extrabold tracking-tight text-[#B7FF00] tabular-nums">
+          <div className="my-3.5">
+            <span className="text-[48px] leading-none font-extrabold tracking-tight text-[#B7FF00] tabular-nums">
               {formattedTime}
             </span>
           </div>

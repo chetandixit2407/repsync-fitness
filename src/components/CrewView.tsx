@@ -58,7 +58,7 @@ export function CrewView({
   return (
     <div className="space-y-4">
       {/* Header */}
-      <section className="pt-1 repsync-stagger" style={{ animationDelay: '0ms' }}>
+      <section className="pt-1 repsync-stagger">
         <p className="text-xs font-medium text-[#A4AEA5]">Social beyond group chat</p>
         <h1 className="text-[22px] font-extrabold tracking-tight text-[#F4F7F2] mt-0.5 text-balance">
           Your Micro-Crew
@@ -68,7 +68,6 @@ export function CrewView({
       {/* Shared Crew Rep Meter */}
       <section
         aria-label="Shared Crew Rep Meter"
-        style={{ animationDelay: '70ms' }}
         className="repsync-stagger repsync-card repsync-card-interactive repsync-card-glow p-4"
       >
         <div className="flex items-end justify-between gap-3">
@@ -96,21 +95,17 @@ export function CrewView({
 
       {/* Friend Activity Cards */}
       <section aria-label="Crew activity" className="space-y-2.5">
-        <h2
-          className="text-xs font-semibold text-[#A4AEA5] px-0.5 repsync-stagger"
-          style={{ animationDelay: '120ms' }}
-        >
+        <h2 className="text-xs font-semibold text-[#A4AEA5] px-0.5 repsync-stagger">
           Crew check-ins
         </h2>
 
-        {friends.map((friend, idx) => {
+        {friends.map((friend) => {
           const spotPopped = poppedActionKey === `spot-${friend.id}`;
           const nudgePopped = poppedActionKey === `nudge-${friend.id}`;
 
           return (
             <article
               key={friend.id}
-              style={{ animationDelay: `${150 + idx * 70}ms` }}
               className="repsync-stagger repsync-card repsync-card-interactive p-4"
             >
               <div className="flex items-center justify-between gap-3">
@@ -195,7 +190,6 @@ export function CrewView({
       {/* 1-Tap Friend Challenge & Invite Link */}
       <section
         aria-label="1-Tap Friend Challenge"
-        style={{ animationDelay: `${160 + friends.length * 70}ms` }}
         className="repsync-stagger repsync-card repsync-card-interactive p-4 space-y-3"
       >
         <div className="flex items-center gap-2">

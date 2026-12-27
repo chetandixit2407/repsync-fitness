@@ -94,37 +94,39 @@ export function PhoneShell({
             </div>
           )}
 
-          {/* Main Scrollable Viewport */}
-          <main ref={mainRef} className="flex-1 overflow-y-auto no-scrollbar px-4 pt-3 pb-32">
+          {/* Main Scrollable Viewport (ends cleanly above the floating bottom dock) */}
+          <main ref={mainRef} className="flex-1 min-h-0 overflow-y-auto no-scrollbar px-4 pt-2.5 pb-6">
             {children}
           </main>
 
           {/* Floating Glass Bottom Navigation Bar */}
-          <nav
-            aria-label="Primary navigation"
-            className="absolute bottom-3 left-3 right-3 z-30 rounded-[20px] bg-[#0B110C]/88 backdrop-blur-xl border border-white/[0.11] px-2 py-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
-          >
-            <div className="grid grid-cols-3 gap-1">
-              <TabButton
-                active={activeTab === 'today'}
-                onClick={() => onTabChange('today')}
-                icon={<CalendarCheck2 className="w-[18px] h-[18px]" aria-hidden="true" />}
-                label="Today"
-              />
-              <TabButton
-                active={activeTab === 'crew'}
-                onClick={() => onTabChange('crew')}
-                icon={<Users className="w-[18px] h-[18px]" aria-hidden="true" />}
-                label="Crew"
-              />
-              <TabButton
-                active={activeTab === 'checkin'}
-                onClick={() => onTabChange('checkin')}
-                icon={<Utensils className="w-[18px] h-[18px]" aria-hidden="true" />}
-                label="Check-In"
-              />
-            </div>
-          </nav>
+          <div className="shrink-0 px-3 pt-1.5 pb-3 z-30 bg-gradient-to-t from-[#050706] via-[#050706]/95 to-transparent">
+            <nav
+              aria-label="Primary navigation"
+              className="rounded-[20px] bg-[#0B110C]/90 backdrop-blur-xl border border-white/[0.11] px-2 py-1.5 shadow-[0_12px_36px_rgba(0,0,0,0.65)]"
+            >
+              <div className="grid grid-cols-3 gap-1">
+                <TabButton
+                  active={activeTab === 'today'}
+                  onClick={() => onTabChange('today')}
+                  icon={<CalendarCheck2 className="w-[18px] h-[18px]" aria-hidden="true" />}
+                  label="Today"
+                />
+                <TabButton
+                  active={activeTab === 'crew'}
+                  onClick={() => onTabChange('crew')}
+                  icon={<Users className="w-[18px] h-[18px]" aria-hidden="true" />}
+                  label="Crew"
+                />
+                <TabButton
+                  active={activeTab === 'checkin'}
+                  onClick={() => onTabChange('checkin')}
+                  icon={<Utensils className="w-[18px] h-[18px]" aria-hidden="true" />}
+                  label="Check-In"
+                />
+              </div>
+            </nav>
+          </div>
 
           {/* Modals / Drawers rendered strictly inside the phone screen */}
           {overlay}

@@ -193,7 +193,7 @@ export function CheckInView({
   return (
     <div className="space-y-4">
       {/* Header */}
-      <section className="pt-1 repsync-stagger" style={{ animationDelay: '0ms' }}>
+      <section className="pt-1 repsync-stagger">
         <p className="text-xs font-medium text-[#A4AEA5]">Zero calorie math · Non-medical</p>
         <h1 className="text-[22px] font-extrabold tracking-tight text-[#F4F7F2] mt-0.5">
           Food &amp; Effort Check-In
@@ -203,7 +203,6 @@ export function CheckInView({
       {/* Meal Photo / Sample Picker + Voice/Text Note */}
       <section
         aria-label="Log check-in"
-        style={{ animationDelay: '70ms' }}
         className="repsync-stagger repsync-card repsync-card-interactive repsync-card-glow p-4 space-y-3.5"
       >
         <div className="flex items-center justify-between gap-2">
@@ -387,7 +386,6 @@ export function CheckInView({
       {/* Recent Qualitative Check-In Output */}
       <section
         aria-label="Recent check-ins"
-        style={{ animationDelay: '140ms' }}
         className="repsync-stagger space-y-2.5"
       >
         <h2 className="text-xs font-semibold text-[#A4AEA5] px-0.5">Recent reflections</h2>
@@ -424,7 +422,6 @@ export function CheckInView({
       {/* Optional Browser Camera / Pose Preview Card */}
       <section
         aria-label="Optional form camera preview"
-        style={{ animationDelay: '210ms' }}
         className="repsync-stagger repsync-card repsync-card-interactive p-4 space-y-3"
       >
         <div className="flex items-center justify-between gap-3">

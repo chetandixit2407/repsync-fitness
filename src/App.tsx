@@ -125,15 +125,22 @@ export default function App() {
   }, [showToast]);
 
   const handleResetDemo = () => {
+    try {
+      window.localStorage.removeItem(ENTRY_SEEN_KEY);
+    } catch {
+      // Ignore storage errors
+    }
     const fresh = createInitialDemoState();
     setState(fresh);
     setActiveTab('today');
     setShowSetupModal(false);
     setShowRunnerModal(false);
+    setShowAILab(false);
     setSyncRoutineOverride(null);
     setSetupError(null);
     setCheckInError(null);
-    showToast("Demo reset to Aarav's starter state");
+    setShowEntry(true);
+    showToast("Demo reset to Aarav's Day-1 starter flow");
   };
 
   const handleEnterFromTransition = (profile?: DemoProfileOption) => {

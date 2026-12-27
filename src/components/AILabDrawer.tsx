@@ -59,10 +59,10 @@ export function AILabDrawer({
             <button
               type="button"
               onClick={() => onChangeMode('offline')}
-              className={`min-h-[42px] px-3 rounded-xl text-xs font-bold transition-colors ${
+              className={`min-h-[42px] px-3 rounded-xl text-xs font-bold border ${
                 aiMode === 'offline'
-                  ? 'bg-[#B7FF00] text-[#101800]'
-                  : 'bg-white/[0.06] border border-white/[0.12] text-[#F4F7F2]'
+                  ? 'bg-[#B7FF00] border-transparent text-[#101800]'
+                  : 'bg-white/[0.06] border-white/[0.12] text-[#F4F7F2] hover:bg-white/[0.1]'
               }`}
             >
               Offline Heuristic
@@ -70,10 +70,10 @@ export function AILabDrawer({
             <button
               type="button"
               onClick={() => onChangeMode('live')}
-              className={`min-h-[42px] px-3 rounded-xl text-xs font-bold transition-colors ${
+              className={`min-h-[42px] px-3 rounded-xl text-xs font-bold border ${
                 aiMode === 'live'
-                  ? 'bg-[#B7FF00] text-[#101800]'
-                  : 'bg-white/[0.06] border border-white/[0.12] text-[#F4F7F2]'
+                  ? 'bg-[#B7FF00] border-transparent text-[#101800]'
+                  : 'bg-white/[0.06] border-white/[0.12] text-[#F4F7F2] hover:bg-white/[0.1]'
               }`}
             >
               Live Gemini API
