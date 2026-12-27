@@ -26,24 +26,24 @@ export function TodayView({
   const showComebackBanner = missedYesterday && !bannerDismissed && !completedToday;
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2.5">
       {/* Greeting & Zero-Login Profile Strip */}
-      <section className="pt-0.5 repsync-stagger">
-        <div className="flex items-start justify-between gap-3">
-          <div>
-            <p className="text-xs font-medium text-[#A4AEA5]">Every rep moves you forward</p>
-            <h1 className="text-[21px] leading-tight font-extrabold tracking-tight text-[#F4F7F2] mt-0.5 text-balance">
-              Hey {userName}, ready for one small step?
+      <section className="repsync-stagger">
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-medium text-[#A4AEA5]">Every rep moves you forward</p>
+            <h1 className="text-[20px] leading-tight font-extrabold tracking-tight text-[#F4F7F2] mt-0.5">
+              Hey {userName}, ready to move?
             </h1>
           </div>
-          <div className="text-right shrink-0 pt-0.5">
-            <span className="text-lg font-extrabold text-[#B7FF00] tabular-nums">{userWeeklyReps}</span>
-            <p className="text-[11px] text-[#A4AEA5] whitespace-nowrap">your reps</p>
+          <div className="text-right shrink-0">
+            <span className="text-lg font-extrabold text-[#B7FF00] tabular-nums leading-none">{userWeeklyReps}</span>
+            <p className="text-[10px] text-[#A4AEA5] whitespace-nowrap mt-0.5">your reps</p>
           </div>
         </div>
 
         {/* Unboxed Preference Metadata + 60s Setup Action */}
-        <div className="flex items-center justify-between gap-2 mt-2">
+        <div className="flex items-center justify-between gap-2 mt-1.5">
           <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-[#A4AEA5]">
             <span className="tabular-nums">{setup.timeAvailable} min</span>
             <span aria-hidden="true">·</span>
@@ -54,7 +54,7 @@ export function TodayView({
           <button
             type="button"
             onClick={onOpenSetup}
-            className="min-h-[34px] px-3 rounded-full bg-white/[0.07] border border-white/[0.14] text-xs font-semibold text-[#F4F7F2] hover:bg-white/[0.12] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#B7FF00]"
+            className="min-h-[32px] px-3 rounded-full bg-white/[0.07] border border-white/[0.14] text-xs font-semibold text-[#F4F7F2] hover:bg-white/[0.12] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#B7FF00]"
           >
             Retake 60s Setup
           </button>
@@ -65,26 +65,23 @@ export function TodayView({
       {showComebackBanner && (
         <section
           aria-label="Welcome back message"
-          className="repsync-stagger repsync-card repsync-card-interactive p-3 border-[#B7FF00]/25 flex items-start gap-2.5"
+          className="repsync-stagger repsync-card repsync-card-interactive p-2.5 border-[#B7FF00]/25 flex items-start gap-2.5"
         >
-          <div className="w-7 h-7 rounded-full bg-[#B7FF00]/15 flex items-center justify-center shrink-0 mt-0.5">
+          <div className="w-7 h-7 rounded-full bg-[#B7FF00]/15 flex items-center justify-center shrink-0">
             <HeartHandshake className="w-3.5 h-3.5 text-[#B7FF00]" aria-hidden="true" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-xs font-semibold text-[#F4F7F2] leading-snug">
               Welcome back — missed days don&apos;t erase your crew&apos;s reps
             </p>
-            <p className="text-[11px] text-[#A4AEA5] mt-0.5">
-              Maya, Kabir, and Riya kept the meter moving. Start small whenever you&apos;re ready.
-            </p>
           </div>
           <button
             type="button"
             onClick={onDismissBanner}
-            className="min-h-[34px] min-w-[34px] -mr-1 -mt-1 rounded-full flex items-center justify-center text-[#A4AEA5] hover:text-[#F4F7F2] hover:bg-white/[0.06] shrink-0"
+            className="min-h-[32px] min-w-[32px] -mr-1 -my-1 rounded-full flex items-center justify-center text-[#A4AEA5] hover:text-[#F4F7F2] hover:bg-white/[0.06] shrink-0"
             aria-label="Dismiss welcome back banner"
           >
-            <X className="w-4 h-4" aria-hidden="true" />
+            <X className="w-3.5 h-3.5" aria-hidden="true" />
           </button>
         </section>
       )}
@@ -107,10 +104,50 @@ export function TodayView({
           <h2 className="text-[18px] font-extrabold text-[#F4F7F2] mt-1 leading-snug text-balance">
             {routine.title}
           </h2>
-          <p className="text-xs text-[#A4AEA5] mt-0.5 leading-relaxed">{routine.subtitle}</p>
+          <p className="text-xs text-[#A4AEA5] mt-0.5 leading-snug">{routine.subtitle}</p>
+
+          {/* Primary CTA & Guilt-Free Swap placed compactly above the fold */}
+          <div className="mt-3 space-y-2">
+            <button
+              type="button"
+              onClick={onStartSession}
+              className="repsync-btn-primary w-full min-h-[46px] px-4 text-[15px] flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B7FF00]"
+            >
+              {completedToday ? (
+                <>
+                  <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
+                  <span>Session Complete — Run Again</span>
+                </>
+              ) : (
+                <>
+                  <Play className="w-4 h-4 fill-current" aria-hidden="true" />
+                  <span>Start Session</span>
+                </>
+              )}
+            </button>
+
+            {!routine.isGentleSwap ? (
+              <button
+                type="button"
+                onClick={onSwapGentle}
+                className="repsync-btn-secondary w-full min-h-[40px] px-4 text-xs flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-[#B7FF00]"
+              >
+                <span>Not today — swap to 3-min stretch &amp; walk</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onRestoreRoutine}
+                className="repsync-btn-secondary w-full min-h-[40px] px-4 text-xs flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-[#B7FF00]"
+              >
+                <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Restore {setup.timeAvailable}-min {setup.place.toLowerCase()} routine</span>
+              </button>
+            )}
+          </div>
 
           {/* Clean Hairline-Separated Exercise List */}
-          <ul className="mt-3 divide-y divide-white/[0.07]">
+          <ul className="mt-3 pt-1 border-t border-white/[0.07] divide-y divide-white/[0.07]">
             {routine.exercises.map((ex, idx) => (
               <li key={ex.id} className="py-2 flex items-start justify-between gap-3">
                 <div className="min-w-0">
@@ -127,50 +164,10 @@ export function TodayView({
           </ul>
 
           {/* Adaptation note */}
-          <div className="mt-2.5 pt-2.5 border-t border-white/[0.07] flex items-start gap-2 text-[11px] text-[#A4AEA5]">
+          <div className="mt-2 pt-2 border-t border-white/[0.07] flex items-start gap-2 text-[11px] text-[#A4AEA5]">
             <Sparkles className="w-3.5 h-3.5 text-[#B7FF00] shrink-0 mt-0.5" aria-hidden="true" />
             <span>{routine.adaptationReason}</span>
           </div>
-        </div>
-
-        {/* Single Clear Primary CTA + Guilt-Free Secondary CTA */}
-        <div className="mt-3.5 space-y-2">
-          <button
-            type="button"
-            onClick={onStartSession}
-            className="repsync-btn-primary w-full min-h-[48px] px-4 text-[15px] flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B7FF00]"
-          >
-            {completedToday ? (
-              <>
-                <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
-                <span>Session Complete — Run Again</span>
-              </>
-            ) : (
-              <>
-                <Play className="w-4 h-4 fill-current" aria-hidden="true" />
-                <span>Start Session</span>
-              </>
-            )}
-          </button>
-
-          {!routine.isGentleSwap ? (
-            <button
-              type="button"
-              onClick={onSwapGentle}
-              className="repsync-btn-secondary w-full min-h-[44px] px-4 text-[13px] flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-[#B7FF00]"
-            >
-              <span>Not today — swap to 3-min stretch &amp; walk</span>
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={onRestoreRoutine}
-              className="repsync-btn-secondary w-full min-h-[44px] px-4 text-[13px] flex items-center justify-center gap-2 focus-visible:outline-2 focus-visible:outline-[#B7FF00]"
-            >
-              <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Restore {setup.timeAvailable}-min {setup.place.toLowerCase()} routine</span>
-            </button>
-          )}
         </div>
       </section>
 
